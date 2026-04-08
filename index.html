@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AC1</title>
+    <link rel="icon" type="image/x-icon" href="Logo_last.png" />
+    <!-- Bootstrap CSS -->
+    <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+    <style>
+        .container {
+            max-width: 1500px;
+            /* margin: 1rem 2rem; */
+            padding: 1rem 2rem;
+            background: #fff;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            width: 90%;
+        }
+
+        h2 {
+            font-family: Comic Sans MS;
+        }
+
+        table {
+            width: 60%;
+            border-collapse: collapse;
+            margin: 20px auto;
+            font-family: Arial, sans-serif;
+        }
+
+        th,
+        td {
+            border: 1px solid #999;
+            padding: 10px;
+            text-align: center;
+        }
+
+        th {
+            background-color: #f2f2f2;
+        }
+    </style>
+</head>
+
+
+<body>
+    <header class="header">
+        <img src="./logo/Logo.png" alt="Logo" class="logo" />
+        <img src="./logo/header.png" alt="Header" class="header-image" />
+    </header>
+
+    <h1 class="text-center mt-2">Linear Regression</h1>
+    <div class="container mt3" style="line-height: 2.5rem;">
+        <h2 style="color: rgb(221, 56, 38); text-align: center;"><u>Part 1: Discovering Patterns</u></h2>
+        <p>
+          <b>The Pocket Money Problem</b>
+<br>Imagine you surveyed 5 friends about their age and weekly pocket money:
+
+        </p>
+        <table>
+            <thead>
+                <tr>
+                    <th>Age (years)</th>
+                    <th>Weekly Pocket Money ($)</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>10</td>
+                    <td>50</td>
+                </tr>
+                <tr>
+                    <td>11</td>
+                    <td>60</td>
+                </tr>
+                <tr>
+                    <td>12</td>
+                    <td>70</td>
+                </tr>
+                <tr>
+                    <td>13</td>
+                    <td>80</td>
+                </tr>
+                <tr>
+                    <td>14</td>
+                    <td>90</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <p>
+            <b>Let's discuss:</b>
+        </p>
+        <ul>
+            <li>What happens to pocket money as age increases?</li>
+<li>If someone is 15 years old, can you guess their pocket money?</li>
+<li>How did you figure that out? What pattern did you notice?</li>
+
+        </ul>
+       <p>
+        <b style="color: rgb(41, 181, 134);">Let's Visualize the Pattern</b>
+<br>Instead of just staring at a table, let's <b>plot this data on a graph</b>. Seeing data visually makes patterns much easier to spot!
+<br><br><b style="color: rgb(41, 181, 134);">Step 1: Import matplotlib.pyplot to draw graphs</b>
+<br>We will use matplotlib.pyplot to draw our graph. We import it with the nickname plt, so we don't have to type the full name every time.
+<br><img width="40%" src="./images/Image_1.png" alt=""><br>
+<br><b style="color: rgb(41, 181, 134);">Step 2: Create lists for our data</b>
+<br>Let's store our data in two Python lists, one for ages and one for pocket money:
+<br><img width="40%" src="./images/Image_2.png" alt=""><br>
+<br><b style="color: rgb(41, 181, 134);">Step 3: Use scatter() of matplotlib.pyplot to draw the graph</b>
+<br>We will use plt.scatter() to draw a scatter plot where each data point appears as a dot. We pass in our two lists: the x-axis values (ages) and the y-axis values (pocket money).
+<br><b><u><i>Syntax:</i></u></b>
+<br>plt.scatter(x, y, color, s)
+
+       </p> 
+      <ul>
+        <li>x (list): Values for the horizontal axis</li>
+<li>y (list): Values for the vertical axis</li>
+<li>color (string): Color of the dots — e.g., "blue", "red"</li>
+<li>s (number): Size of the dots</li>
+
+      </ul>
+      <p>
+        A few other functions we use to make the graph complete:
+      </p>
+      <ul>
+        <li>plt.xlabel("text"): Labels the x-axis</li>
+<li>plt.ylabel("text"): Labels the y-axis</li>
+<li>plt.title("text"): Adds a title at the top</li>
+<li>plt.grid(True, alpha=0.3): Adds faint grid lines in the background</li>
+<li>plt.show(): Displays the finished graph</li>
+
+      </ul>
+<p>
+    Let's put it all together.
+<br><img width="60%" src="./images/Image_3.png" alt="">
+<br><b>Output:</b>
+<br><img width="45%" src="./images/Image_4.png" alt="">
+
+
+<br><br><b style="color: rgb(41, 181, 134);">Understanding the graph:</b>
+
+</p>
+<ul>
+    <li>Each blue dot represents one friend from our survey</li>
+<li>The x-axis (horizontal) shows age</li>
+<li>The y-axis (vertical) shows pocket money</li>
+<li>Notice how the dots go upward from left to right, that is the pattern!</li>
+</ul>
+
+<p>
+   <b style="color: rgb(41, 181, 134);"> Let's Draw a Line Through the Pattern</b>
+<br>We can see the dots form a pattern going upward. Now let's draw a straight line through them to make the pattern even clearer.
+<br>We will use the <b style="color: blueviolet;">plot()</b> function of <b>matplotlib.pyplot</b> to draw the line.
+<br><b style="color: blueviolet;">plot():</b> It draws a <b>connected line</b> through a set of points. Unlike scatter(), which shows individual dots, plot() joins them with a line.
+<br><b><u><i>Syntax:</i></u></b>
+<br>plt.plot(x, y, color, linewidth, label, zorder)
+
+</p>
+<ul>
+   <li> x (list): x-positions for the line</li>
+<li>y (list): y-positions for the line</li>
+<li>color (string): Color of the line — e.g., "red"</li>
+<li>linewidth (number): How thick the line is</li>
+<li>label (string): Name shown in the legend</li>
+<li>zorder (number): Controls which element appears on top — higher number = drawn on top</li>
+
+</ul>
+
+<p>
+    <b style="color: red;"><i><u>Note:</u></i></b> We give the dots zorder=3 and the line zorder=2 so the dots always sit on top of the line and stay clearly visible.
+<br><br>We will also use the <b style="color: blueviolet;">legend()</b> function of <b>matplotlib.pyplot</b> to display a <b>legend box</b> on the graph. 
+<br><br>A <b>legend</b> is a small box that shows what each colour or shape in the graph represents. Since we now have both blue dots (actual data) and a red line (pattern), the legend helps anyone reading the graph immediately understand what each one means.
+<br><br><b style="color: blueviolet;">legend():</b> It reads the label we gave to each element and displays them together in a box on the graph.
+<br><img width="65%" src="./images/Image_5.png" alt="">
+
+
+<br><br><b>Output:</b>
+<br><img width="40%" src="./images/Image_6.png" alt="">
+<br><br><b style="color: rgb(41, 181, 134);">Understanding the Pattern Formula</b>
+<br>The red line we drew has a mathematical description. Every straight line follows this formula:
+</p>
+<p style="color: blueviolet;text-align: center;font-size: 1.6rem;">
+    <b>y = m × x + c</b>
+</p>
+<p>Where:
+</p>
+<ul>
+    <li>y = The thing we want to predict — <b>Pocket Money</b></li>
+<li>x = The thing we already know — <b>Age</b></li>
+<li>m = <b>Slope</b> — how much y changes when x increases by 1</li>
+<li>c = <b>Intercept</b> — the starting value (where the line crosses the y-axis)</li>
+</ul>
+
+<p>
+    <b style="color: blueviolet;">Finding m (the slope)</b>
+<br><b>Step 1: Pick any two points from the table</b>
+<br>Let’s take:
+
+</p>
+
+<ul>
+    <li>Age = 10, Pocket Money = 50</li>
+    <li>Age = 11, Pocket Money = 60</li>
+</ul>
+
+<p>
+   <b> Step 2: Find how much values are changing</b>
+<br>Change in age (x):
+<br>11 - 10 = 1
+<br>Change in pocket money (y):
+<br>60 - 50 = 10
+<br><br><b>Step 3: Use the slope formula</b>
+<br>Slope tells us:
+<br>“How much does y change when x increases by 1?”
+<br><b>Formula:</b>
+<br>m = change in y / change in x
+<br>Substitute values:
+<br>m = 10 / 1 = 10
+
+<br><b>Finding c (the intercept)</b>
+<br>We can find c by plugging in one data point we already know:
+<br>Formula:  pocket_money = m × age + c
+<br>We know:  age = 10  →  pocket_money = 50
+          <br>50  = 10 × 10 + c
+          <br>50  = 100 + c
+         <br> c   = -50
+<br><b>Our formula: Pocket Money = 10 × Age − 50</b>
+<br>Let's verify it works:
+
+</p>
+<ul>
+    <li>Age 10: (10 × 10) − 50 = <b>50 ✓</b></li>
+<li>Age 12: (10 × 12) − 50 = <b>70 ✓</b></li>
+<li>Age 14: (10 × 14) − 50 = <b>90 ✓</b></li>
+</ul>
+
+<p>
+    Let's put this formula into code and test it
+<br>First, let's create a function<b></b> called <b>predict_pocket_money()</b> that takes an <b>age</b> as input and returns the pocket <b>money using</b> our formula.
+<br><img width="40%" src="./images/Image_7.png" alt="">
+<br><br><b>Next, let's create a list</b> of ages we want to test — including ages 15 and 16 that were not in our original data.
+<br><img width="40%" src="./images/Image_8.png" alt="">
+<br><br><b>Finally, let's create a loop</b> that goes through each age, calls our function, and prints the result in a neat table.
+<br><img width="40%" src="./images/Image_9.png" alt="">
+<br><br><b>Output:</b>
+<br><img width="25%" src="./images/Image_10.png" alt="">
+<br>The formula now lets us predict pocket money for ages we have never seen before!
+
+</p>
+<br><h2 style="color: rgb(221, 56, 38); text-align: center;"><u>Part 2: Teaching Computers to Find Patterns Automatically</u></h2>
+<br>
+
+<p>
+    We just found that pattern manually; we looked at the data, did some math, and came up with the formula. That worked because our data was small and perfectly neat.
+<br>But what if we had 10,000 students? Or the data wasn't perfectly neat and had some variation? We'd never be able to find the formula by hand!
+<br>You might think, "can't we just use the function we wrote?" Let's think about why that doesn't scale:
+
+</p>
+<ul>
+    <li>Our function predict_pocket_money only works because we manually calculated m = 10 and c = -50</li>
+<li>We could only do that because our data was <b>perfectly neat</b> — every age went up by exactly $10</li>
+<li>Real data is never that clean. </li>
+<li>With messy real data, there's no simple way to calculate m and c by hand — the math becomes very complex, very fast</li>
+
+</ul>
+<p>
+<br>This is the problem that Machine Learning solves. Instead of us figuring out the formula, we let the computer find the best possible <b>m</b> and <b>c</b> automatically, even when the data is messy or huge.
+<br>Can a computer look at data, find the pattern automatically, and then use it to make predictions?
+<br>Yes! And that is exactly what <b style="color: blueviolet;">Machine Learning</b> does!
+<br><br><b style="color: red;">What is Machine Learning?</b>
+<br><b>Machine Learning (ML)</b> is a way of programming computers to learn patterns from data, without us writing the exact rules ourselves.
+</p>
+    
+<ul>
+
+    <li><b>Traditional programming:</b> We tell the computer exactly what to do step by step.</li>
+<li><b>Machine Learning:</b> We give the computer data and examples, and it figures out the rules on its own.</li>
+</ul>
+
+<p>
+<b style="color: rgb(41, 181, 134);">The Main Categories of Machine Learning</b>
+<br>Machine Learning is a big field with several categories. Let's understand them:
+<br><b style="color: blueviolet;">1. Supervised Learning</b>
+<br>The computer learns from <b>labelled data</b>, data where we already know the correct answer.
+<br><b>Example:</b> We show the computer 1,000 photos of cats and dogs, each labelled with the correct answer. It learns the difference and can then identify new photos on its own.
+<br>Supervised Learning has two types of problems:
+
+
+</p>
+<ul>
+    <li><b>Regression →</b> Predicting a <b>number</b> (e.g., "How much will this house cost?")</li>
+<li><b>Classification →</b> Predicting a <b>category</b> (e.g., "Is this email spam or not spam?")</li>
+<br><img width="55%" src="./images/Image_11.png" alt="">
+</ul>
+
+<p>
+    <b style="color: blueviolet;">2. Unsupervised Learning</b>
+<br>The computer finds patterns in unlabeled data. It groups similar things on its own.
+<br><b>Example:</b> You give the computer data about thousands of customers (age, spending habits, location) with no labels. It groups them into clusters like "young online shoppers" or "elderly in-store buyers", patterns you might never have thought to look for.
+<br><img width="55%" src="./images/Image_12.png" alt="">
+</p>
+
+<p>
+   <b style="color: blueviolet;"> 3. Reinforcement Learning</b>
+<br>The computer learns by <b>trial and error</b>. It tries actions, gets rewards for good ones and penalties for bad ones, and gradually improves.
+<br><b>Example:</b> Teaching a computer to play chess. It plays millions of games, and each time it wins it gets a reward. Over time, it learns to make better and better moves.
+<br><img width="55%" src="./images/Image_13.png" alt="">
+<br><br><b style="color: red;">Which Category Are We Using Today?</b>
+<br>We are working with <b style="color: blueviolet;">Supervised Learning</b>, specifically the <b>Regression</b> type.
+<br>Why? Because:
+
+</p>
+
+<ul>
+    <li>We have <b>labelled data</b>, we know the pocket money for each student</li>
+<li>We want to <b>predict a number</b>, pocket money for a new student</li>
+</ul>
+
+<p>
+    The algorithm we will use is called <b>Linear Regression</b>.
+<br><br><b style="color: red;">What is Linear Regression?</b>
+
+</p>
+
+<ul>
+    <li><b>Linear =</b> It finds a b4straight line through the data</li>
+<li><b>Regression =</b> It <b>predicts a number</b></li>
+</ul>
+<p>
+  Linear Regression is a Machine Learning algorithm that:  
+</p>
+<ul>
+    <li>Looks at your labelled data</li>
+<li>Automatically finds the best straight line (the formula y = mx + c)</li>
+<li>Gives you the values of m and c without you doing any manual math</li>
+<li>Uses that line to predict values for new inputs</li>
+
+</ul>
+
+<br><h2 style="color: rgb(221, 56, 38); text-align: center;"><u>Part 3: Building Our First Model in Python</u></h2><br>
+
+<p>
+    To make this easier, Python has ready-made libraries that:
+</p>
+<ul>
+ <li>Automatically find patterns</li>
+<li>Build models</li>
+<li>Give us predictions</li>
+
+
+</ul>
+<p>
+    The most popular one is <b style="color: blueviolet;">scikit-learn</b>.
+<br><b style="color: red;">What is scikit-learn?</b>
+<br><b>scikit-learn</b> (also written as sklearn) is Python's most popular library for Machine Learning. It has ready-made, tested implementations of all the major ML algorithms, so we don't have to write complex math ourselves.
+<br>Now that we know what scikit-learn is, let’s use it step by step to build our first Machine Learning model.
+<br><br><b style="color: rgb(41, 181, 134);">Step 1: Load the Data from a CSV File</b>
+<br>Now, let’s start by loading the dataset that contains our data.
+<br>First, let’s import pandas.
+<br><img width="25%" src="./images/Image_14.png" alt="">
+<br><br>Next, we will read the CSV file using <b>read_csv()</b> function of the pandas library.
+
+<br><img width="40%" src="./images/Image_15.png" alt="">
+
+
+
+
+<br><br><b style="color: blueviolet;">Good habits when loading data:</b>
+
+</p>
+<ul>
+    <li>Always check <b>df.shape</b> — know how much data you have
+    <br><img width="17%" src="./images/Image_16.png" alt=""></li>
+
+<br><li>Always run <b>df.isnull().sum()</b> — find missing values early
+<br><img width="20%" src="./images/Image_17.png" alt=""></li>
+
+<br><li>Always look at <b>df.head()</b> — make sure the data loaded correctly
+<br><img width="20%" src="./images/Image_18.png" alt=""></li>
+</ul>
+
+<br><p>
+    <b style="color: rgb(41, 181, 134);">Step 2: Visualise the Data First</b>
+<br>Before building any model, <b>always look at your data visually</b>. This tells you whether a straight line is even the right approach!
+<br><img width="50%" src="./images/Image_19.png" alt="">
+<br><b>What this code does:</b>
+</p>
+
+<ul>
+    <li><b>plt.scatter()</b> creates a scatter plot showing individual data points as dots. Each dot represents one student’s age and their corresponding pocket money.</li>
+<li>We used <b>df['age']</b> on the x-axis because age is our input variable, the value we are using to make predictions.</li>
+<li>We used <b>df['pocket_money']</b> on the y-axis because pocket money is the value we want to understand and eventually predict.</li>
+<li>The <b>color='blue'</b> sets the color of the dots, <b>s=80</b> controls the size of each dot, and <b>alpha=0.6</b> makes the dots slightly transparent so overlapping points are easier to see.</li>
+<li><b>plt.xlabel()</b> and <b>plt.ylabel()</b> label the axes clearly so anyone looking at the graph immediately understands what each axis represents.</li>
+<li><b>plt.title()</b> adds a descriptive heading to explain what the graph is showing.</li>
+<li><b>plt.grid()</b> adds light background grid lines to make the graph easier to read.</li>
+<li>Finally, <b>plt.show()</b> displays the completed graph.</li>
+</ul>
+<p>
+  <b> Output:</b>
+<br><img width="40%" src="./images/Image_20.png" alt="">
+<br>The points are not perfectly in a straight line, there is some variation at each age. However, we can clearly see an overall upward trend. As age increases, pocket money tends to increase. Linear Regression works well in such cases where the data is not perfect but follows a general pattern
+ 
+</p>
+
+<p>
+   <b style="color: rgb(41, 181, 134);"> Step 3: Separate Input (X) and Output (y)</b>
+<br>Machine learning models need us to clearly separate:
+
+</p>
+<ul>
+    <li><b>X</b> — the <b>input</b> (what we know, what we give to the model)</li>
+<li><b>y</b> — the <b>output</b> (what we want to predict)</li>
+</ul>
+
+<p>
+    In our case: we know the <b>age</b>, and we want to predict the <b>pocket money</b>. Now, let’s store these values in X and y.
+<br><img width="30%" src="./images/Image_21.png" alt="">
+
+<br><b>Why double brackets [[ ]] for X?</b>
+<br>This is a common point of confusion, so let's understand it clearly.
+
+</p>
+
+<ul>
+    <li>df['age'] → <b>single bracket</b> → returns a <b>Series</b> (think of it as a single column, like a plain list)</li>
+<li>df[['age']] → <b>double bracket</b> → returns a <b>DataFrame</b> (a table, even if it has just one column)</li>
+</ul>
+
+<p>
+    The sklearn model we are about to use requires X to be a <b>DataFrame</b> (a 2D table). If you pass a Series (1D), it will give an error or a warning.
+<br>y is fine as a Series because the model expects the target values to be a simple 1D list.
+<br><br><b style="color: rgb(41, 181, 134);">Step 4: Split Data </b>
+<br>This is one of the most important concepts in Machine Learning. We should <b>not</b> use all our data to train the model.
+<br>Now, in real-world Machine Learning projects, we use all three sets — training, validation, and test — especially when we are building complex models and need to fine-tune them.
+<br>However, since this is our first model, we will keep things simple.
+<br>We will use only:
+
+</p>
+<ul>
+    <li><b style="color: blueviolet;">Training Set →</b> to teach the model</li>
+<li><b style="color: blueviolet;">Test Set →</b> to check how well it performs on new data</li>
+</ul>
+<p>
+    Now let's import <b style="color: blueviolet;">train_test_split</b> from <b>sklearn.model_selection</b> that does this split for us.
+<br><b style="color: blueviolet;">train_test_split():</b> Automatically shuffles and splits the data.
+<br><b><u><i>Syntax:</i></u></b>
+<br>X_part1, X_part2, y_part1, y_part2 = train_test_split(X, y, test_size, random_state)
+
+</p>
+
+<ul>
+    <li>X (DataFrame): Input data to split</li>
+<li>y (Series): Output data to split</li>
+<li>test_size (float): Fraction of data to put in the second part — e.g., 0.15 means 15%</li>
+<li>random_state (int): Fixes the random shuffle so results are the same every time you run the code</li>
+</ul>
+<p>
+  Now let’s actually do this in code.
+<br>We will split our data into:
+  
+</p>
+<ul>
+    <li>80% for training</li>
+<li>20% for testing</li>
+
+</ul>
+<p>
+    Let’s import the function and create our training and test sets.
+    <br><img width="50%" src="./images/Image_22.png" alt="">
+</p>
+
+<p>
+    <b>What exactly does random_state do, and why does it matter?</b>
+<br>Before splitting, <b style="color: blueviolet;">train_test_split</b> shuffles all the rows randomly. Think of it like shuffling a deck of cards before dealing them out.
+<br>The problem is: every time you run the code, Python picks a different random shuffle. That means Student A in the class and Student B in the class would get completely different rows in their training and test sets — and their model scores would be different. It would be impossible to compare results or debug together.
+<br><b style="color: blueviolet;">random_state</b> is a number that tells Python <b>which specific shuffle to use</b>. As long as two people use the same <b style="color: blueviolet;">random_state</b> number, they will always get the exact same rows in their splits, no matter how many times they run the code.
+<br>The number 42 itself is not special at all — any number works. It is just a tradition in data science. You could write <b style="color: blueviolet;">random_state=7</b> or <b style="color: blueviolet;">random_state=100</b> and it would work just as well.
+<br><br><b style="color: rgb(41, 181, 134);">Step 5: Create and Train the Model</b>
+<br>Now we need the algorithm that will learn the pattern for us.
+<br>We will import <b style="color: blueviolet;">LinearRegression</b>, which is available inside <b style="color: blueviolet;">sklearn.linear_model</b>.
+<br><img width="60%" src="./images/Image_23.png" alt="">
+<br><br>Now that we have imported LinearRegression, let’s create a model object.
+<br><img width="55%" src="./images/Image_24.png" alt="">
+<br>We have created an empty model; you can think of this like a blank notebook. Right now, the model knows nothing. It has not learned any pattern yet.
+<br>Now comes the most important step: training the model. This is where the computer actually learns from the data.
+<br>We use the <b style="color: blueviolet;">fit()</b> method for this.
+<br>The fit() method takes
+
+</p>
+<ul>
+    <li>X_train: What we know (age)</li>
+<li>y_train: What we want to predict (pocket money)</li>
+<img width="45%" src="./images/Image_25.png" alt="">
+</ul>
+
+<p>
+    model.fit(X_train, y_train) is the moment the computer analyses all the training data and automatically calculates:
+</p>
+
+<ul>
+    <li>The slope(m)</li>
+<li>The intercept(c)</li>
+
+</ul>
+<p>
+    Now that the model is trained, it has internally calculated the values of m (slope) and c (intercept).
+<br>But how do we access these values?
+<br>In scikit-learn:
+
+</p>
+<ul>
+    <li>The slope (m) is stored in <b style="color: blueviolet;">model.coef_</b></li>
+<li>The intercept (c) is stored in <b style="color: blueviolet;">model.intercept_</b></li>
+</ul>
+<p>
+    Here, the <b>model</b> is the object we created using LinearRegression().
+<br>Since we have only one input (age), <b style="color: blueviolet;">model.coef_</b> contains just one value, so we access it using [0].
+<br>Let's see what it found.
+<br><img width="65%" src="./images/Image_26.png" alt="">
+</p>
+
+<p>
+    <b style="color: rgb(41, 181, 134);">Step 6: Make Predictions on the Test Set</b>
+<br>Now that our model is trained, let’s use it to make predictions. We will use the test data (data the model has never seen before).
+<br>To make predictions, we use the <b style="color: blueviolet;">predict()</b> method.
+<br>The <b style="color: blueviolet;">predict()</b> method takes input values (X) and returns predicted outputs.
+<br><img width="50%" src="./images/Image_27.png" alt="">
+
+
+
+<br>Here, we are giving the model test data (X_test), which it has never seen before, and it is predicting the pocket money based on the pattern it learned.
+<br><br><b style="color: rgb(41, 181, 134);">Step 7: Compare Predictions with Actual Values</b>
+<br>Before measuring performance, let’s first look at what the model predicted vs what the real values are. To do this, we will create a small table. 
+<br>We will create a new table (DataFrame) that shows:
+
+</p>
+<ul>
+    <li>The actual pocket money (real values)</li>
+<li>The predicted pocket money (model’s output)</li>
+
+</ul>
+<p>
+    This will help us visually compare how close our predictions are.
+<br><img width="30%" src="./images/Image_28.png" alt="">
+
+
+<br><br><b>What this code does:</b>
+
+<br>Let’s understand what this code is doing:
+
+</p>
+<ul>
+    <li>pd.DataFrame({...}) → creates a table</li>
+<li>'Actual': y_test.values → takes the real pocket money values</li>
+<li>'Predicted': test_predictions → takes the values predicted by the model</li>
+
+</ul>
+
+<p>
+    So now we have a table with two columns:
+</p>
+
+<ul>
+    <li>What actually happened</li>
+<li>What the model predicted</li>
+
+</ul>
+<p>
+    <b style="color: rgb(41, 181, 134);">Step 8: Check Model Performance</b>
+
+<br>Now that we have seen the predictions, let’s answer an important question:
+
+<br>How good is our model?
+
+<br>To measure this, we will use two functions from <b style="color: blueviolet;">sklearn.metrics</b>.
+
+<br>We will import:
+
+</p>
+<ul>
+    <li>
+       <b style="color: blueviolet;"> mean_absolute_error():</b> It calculates the average difference between:
+        <ul>
+            <li>actual values (y_test)</li>
+<li>predicted values (test_predictions)
+<br>In simple words:
+<br>“On average, how much is our prediction off?”</li>
+<li>Lower value = better</li>
+<li><b><u><i>Syntax:</i></u></b>
+<br>mean_absolute_error(actual_values, predicted_values)</li>
+
+        </ul>
+    </li>
+    <li>
+        <b style="color: blueviolet;">r2_score():</b> It tells us how well the model has learned the pattern. 
+        <ul>
+            <li>In simple words:
+<br>“How well did the model understand the pattern?”</li>
+<li>Value ranges from 0 to 1</li>
+<li>Closer to 1 = better</li>
+<li><b><u><i>Syntax:</i></u></b>
+<br>r2_score(actual_values, predicted_values)</li>
+<br><img width="55%" src="./images/Image_29.png" alt="">
+        </ul>
+    </li>
+</ul>
+
+
+<p>
+    Now that we know what these functions do, let’s use them and see how well our model performs.
+<br><img width="50%" src="./images/Image_30.png" alt="">
+<br><img width="30%" src="./images/Image_31.png" alt="">
+<br>    Let’s understand what these results mean:
+
+</p>
+<ul>
+    <li>The MAE is around $6, which means that on average, our predictions are off by about $6 from the actual values. If the actual pocket money is $80, our model might predict around $74 or $86.</li>
+<li>The R² score is around 0.34, which means the model is only able to explain about 34% of the pattern in the data. Our model is only capturing a small part of the pattern in the data.</li>
+<li>This tells us that our model is not very accurate, and that’s completely okay.</li>
+<li>In real life, data is often messy. For the same age, different students may receive different amounts of pocket money, so the pattern is not perfectly linear.</li>
+<li>Since Linear Regression tries to fit a straight line, it cannot perfectly capture this variation.</li>
+<li>So instead of being perfect, our model is giving us a reasonable estimate based on the overall trend.</li>
+
+</ul>
+
+<p>
+   <b style="color: rgb(41, 181, 134);"> Step 9: Visualise the Model's Predictions</b>
+<br>Now that our model is trained, let’s see the pattern it has learned.
+<br>A visual representation makes it much easier to understand how well the model is fitting the data.
+<br>We will:
+
+</p>
+<ul>
+    <li>Plot the actual data points</li>
+<li>Draw the prediction line created by the model</li>
+<img width="55%" src="./images/Image_32.png" alt="">
+</ul>
+<p>
+    <b>What this code does:</b>
+</p>
+<ul>
+   <li><b>model.predict(X_train)</b> generates predicted pocket money values for each age in the training data using the pattern the model has learned.</li>
+<li><b>plt.scatter()</b> creates a scatter plot showing the actual data points as dots. Each dot represents one student’s age and their corresponding pocket money.</li>
+<li>We used <b>X_train</b> on the x-axis because age is our input variable, the value we are using to make predictions.</li>
+<li>We used <b>y_train</b> on the y-axis because pocket money is the value we want to understand and predict.</li>
+<li>The <b>color='blue'</b> sets the color of the dots, <b>s=80</b> controls the size of each dot, and alpha=0.7 makes the dots slightly transparent.</li>
+<li><b>plt.plot()</b> draws a line using the predicted values. This line represents the pattern (relationship between age and pocket money) that the model has learned.</li>
+<li>The <b>color='red'</b> makes the prediction line stand out clearly from the data points, and linewidth=2 controls the thickness of the line.</li>
+<li><b>plt.xlabel()</b> and <b>plt.ylabel()</b> label the axes so it is clear what each axis represents.</li>
+<li><b>plt.title()</b> adds a heading to describe the graph.</li>
+<li><b>plt.legend()</b> displays a legend so we can distinguish between actual data and the prediction line.</li>
+<li><b>plt.grid()</b> adds background grid lines to make the graph easier to read.</li>
+<li>Finally, <b>plt.show()</b> displays the complete graph. </li>
+</ul>
+
+<p>
+    <b>Output</b>
+    <br><img width="45%" src="./images/Image_33.png" alt="">
+</p>
+<p>
+    <b>Let’s understand what this graph is showing us:</b>
+</p>
+<ul>
+    <li>Each blue dot represents one student’s data — their age on the x-axis and their pocket money on the y-axis.</li>
+<li>As we move from left to right, we can see that pocket money generally increases with age. This shows there is a clear upward trend in the data.</li>
+<li>Now look at the red line. This is the prediction line created by our model. It represents the pattern that the model has learned from the data.</li>
+<li>You’ll notice that the red line does not pass exactly through all the blue dots. This is because real-world data is not perfect. For the same age, different students receive different amounts of pocket money.</li>
+<li>The model cannot perfectly match every point, so instead it tries to draw the best possible line that represents the overall trend.</li>
+<li>The distance between the blue dots and the red line shows the error in our predictions.</li>
+<li>If the points were very close to the line, our model would be very accurate. But here we can see some spread, which means the model is only moderately accurate.</li>
+<li>This is exactly what we observed earlier in our performance metrics, where the R² score was not very high.</li>
+<li>So, the goal of the model is not to be perfect, but to capture the overall pattern as well as possible.</li>
+
+</ul>
+<p>
+    <b style="color: rgb(41, 181, 134);">Step 10: Make a Prediction for User Input</b>
+    <br>Now let’s make our model more interactive. Instead of giving fixed values, we will take input from the user and predict the pocket money.
+<br><img width="55%" src="./images/Image_34.png" alt="">
+
+<br><b>What this code does:</b>
+
+</p>
+<ul>
+    <li><b>input()</b> takes the age from the user as input.</li>
+<li><b>int()</b> converts the input into a number.</li>
+<li><b>[[age]]</b> converts the value into a 2D structure because the model expects input in the same format as <b>X</b>.</li>
+<li><b>model.predict()</b> uses the trained model to predict pocket money.</li>
+<li><b>prediction[0]</b> extracts the predicted value from the result.</li>
+</ul>
+
+<p>
+  <b>Output:</b>  
+  <br><img width="60%" src="./images/Image_35.gif" alt="">
+</p>
+    </div>
+
+    <!-- Modals -->
+    <br><br>
+
+<script>
+        // Example error message that looks like HTML
+        const errorMessage = "<actual error message>";
+
+        // Correct way: use textContent to avoid HTML parsing
+        document.getElementById("errorBox").textContent = errorMessage;
+    </script>
+
+    <script src="https://code.jquery.com/jquery-3.5.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.1/dist/umd/popper.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+</body>
+
+</html>
